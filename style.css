@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f5f4fc;
+    color: #24213b;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 245px;
+    background: #211b3c;
+    color: white;
+    padding: 30px 22px;
+    min-height: 100vh;
+    position: fixed;
+}
+
+.sidebar h2 {
+    color: #c5a8ff;
+    font-size: 27px;
+    margin-bottom: 45px;
+}
+
+.menu-title {
+    color: #9991b4;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #c7c2d8;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #7654d8;
+    color: white;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 30px;
+    color: #aaa2c2;
+    font-size: 13px;
+}
+
+/* Main content */
+.main-content {
+    margin-left: 245px;
+    padding: 35px;
+    width: calc(100% - 245px);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #88839c;
+}
+
+.add-btn {
+    background: #7654d8;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.add-btn:hover {
+    background: #5e3fba;
+}
+
+/* Summary cards */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.card {
+    padding: 27px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(40, 30, 80, 0.05);
+}
+
+.card p {
+    color: #77718b;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.card span {
+    font-size: 13px;
+    color: #999;
+}
+
+.balance {
+    background: linear-gradient(135deg, #7654d8, #a48af0);
+    color: white;
+}
+
+.balance p,
+.balance span {
+    color: #eee7ff;
+}
+
+/* Analytics and transactions */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    min-width: 0;
+    box-shadow: 0 5px 20px rgba(40, 30, 80, 0.05);
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+#expenseChart {
+    max-height: 280px;
+}
+
+.empty {
+    color: #999;
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* Transaction form */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 15, 40, 0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+    border-color: #7654d8;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.form-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #7654d8;
+    color: white;
+    cursor: pointer;
+}
+
+/* Responsive design */
+@media (max-width: 850px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .main-content {
+        margin-left: 180px;
+        width: calc(100% - 180px);
+        padding: 20px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
